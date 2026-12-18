@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3433">
+  <meta name="description" content="Serious game d'hygiène hospitalière sur le bionettoyage : préparation, chronologie des gestes dans la chambre, zones de risque, Clostridioides difficile, BHRe, épidémies et sortie du patient.">
+  <title>Du propre au sale | Serious game sur le bionettoyage</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Mesure d'audience Plausible, sans cookie ni identifiant persistant.
+       Chargée uniquement sur le site public GitHub Pages. -->
+  <script src="analytics.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};
+    plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({outboundLinks:false,fileDownloads:false,formSubmissions:false,transformRequest:window.dpsAnalytics.transformRequest});
+    if(location.hostname==="jetpod.github.io"&&location.pathname.startsWith("/du-propre-au-sale/")){
+      const s=document.createElement("script");s.async=true;s.src="https://plausible.io/js/pa-tStNr5ifi5Ciowo1JXWCY.js";document.head.appendChild(s);
+    }
+  </script>
+  <script src="data.js" defer></script>
+  <script src="attestation.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="header">
+  <a class="brand" href="#" id="brand" aria-label="Du propre au sale, accueil">
+    <svg aria-hidden="true" viewBox="0 0 40 40" width="34" height="34" fill="none">
+      <rect x="4" y="4" width="32" height="32" rx="6" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M11 13h18M14 20h12M17 27h6" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="30" cy="30" r="2.4" fill="var(--signal)"/>
+    </svg>
+    <span><b>Du propre au sale</b><small>Serious game · bionettoyage</small></span>
+  </a>
+  <nav class="topnav" aria-label="Navigation principale">
+    <button class="nav" data-view="home">Modules</button>
+    <button class="nav" data-view="memo">Aide-mémoire</button>
+    <button class="nav" data-view="guide">Animer</button>
+    <button class="nav" data-view="sources">Sources</button>
+    <button class="quiet" id="theme" aria-label="Basculer le thème">Sombre</button>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer>
+  <p>Prototype pédagogique v0.1 · décembre 2026 · Situations fictives. Relecture par l'équipe opérationnelle d'hygiène requise avant usage institutionnel.</p>
+  <p>Le protocole de l'établissement prévaut. Progression conservée uniquement tant que la page reste ouverte : aucun compte, aucun stockage.</p>
+</footer>
+</body>
+</html>
