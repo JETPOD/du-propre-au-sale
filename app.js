@@ -189,7 +189,7 @@ function bindOrder(it) {
     let inv = 0;
     for (let a = 0; a < seq.length; a++) for (let b = a + 1; b < seq.length; b++) if (seq[a] > seq[b]) inv++;
     const crit = (it.crit || []).some(([a, b]) => pos[a] > pos[b]);
-    const pts = inv === 0 ? 2 : inv === 1 ? 1 : 0;
+    const pts = crit ? 0 : inv === 0 ? 2 : inv === 1 ? 1 : 0;
     const grade = crit ? "critique" : pts === 2 ? "ok" : pts === 1 ? "partiel" : "ecart";
     state.answers[it.id] = { pts, crit, grade };
     pool.remove(); main.querySelector(".hint")?.remove(); val.remove();
@@ -224,7 +224,7 @@ function bindSort(it) {
       row.querySelectorAll("[data-z]").forEach(b => { b.disabled = true; if (+b.dataset.z === row_.z) b.classList.add("expect"); });
       row.querySelector(".slbl").insertAdjacentHTML("beforeend", `<span class="tag">${good ? "Bien classé" : `Attendu : ${esc(Z[row_.z])}${isCrit ? " · sous-classement à risque" : ""}`}</span>`);
     });
-    const pts = err === 0 ? 2 : err === 1 ? 1 : 0;
+    const pts = crit ? 0 : err === 0 ? 2 : err === 1 ? 1 : 0;
     const grade = crit ? "critique" : pts === 2 ? "ok" : pts === 1 ? "partiel" : "ecart";
     state.answers[it.id] = { pts, crit, grade };
     val.remove();
@@ -259,7 +259,7 @@ function validateMulti(it, btns) {
     b.querySelector(".t").insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
   });
   const err = missed + falsePos;
-  const pts = err === 0 ? 2 : err === 1 ? 1 : 0;
+  const pts = crit ? 0 : err === 0 ? 2 : err === 1 ? 1 : 0;
   const grade = crit ? "critique" : pts === 2 ? "ok" : pts === 1 ? "partiel" : "ecart";
   state.answers[it.id] = { pts, crit, grade };
   document.getElementById("validate").remove();
@@ -319,7 +319,7 @@ function finalEnd() {
   const rows = M.map(m => { const r = modResult(m); pts += r.pts; max += r.max; crit += r.crit; const p = Math.round(100 * r.pts / r.max);
     return `<div class="bar"><span class="lbl">${m.id}. ${esc(m.short)}</span><span class="track"><span style="width:${p}%"></span></span><span class="pct">${p} %</span></div>`; }).join("");
   const pct = Math.round(100 * pts / max);
-  const msg = crit ? "Des erreurs à risque ont été relevées : à reprendre en débriefing avant toute autre chose." : pct >= 85 ? "Très bonne maîtrise des règles du bionettoyage, de la préparation aux situations à risque." : "Bases acquises ; les points à revoir sont listés dans chaque bilan de module.";
+  const msg = crit ? "Des erreurs à risque ont été relevées : à reprendre en débriefing avant toute autre chose." : pts / max >= 0.85 ? "Très bonne maîtrise des règles du bionettoyage, de la préparation aux situations à risque." : pts / max >= 0.8 ? "Bases acquises ; les points à revoir sont listés dans chaque bilan de module." : "Seuil de réussite non atteint ; les points à revoir sont listés dans chaque bilan de module.";
   show(`<section class="card">
     <span class="chip">Bilan du parcours</span>
     <h1 style="margin-top:.8rem">Du propre au sale</h1>
