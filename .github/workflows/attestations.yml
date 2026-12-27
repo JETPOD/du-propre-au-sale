@@ -1,0 +1,50 @@
+name: Attestations
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Contrôles Node
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Exécuter les contrôles Node
+        run: node --test tests/attestation-print.test.cjs
+
+  chromium:
+    name: Chromium et PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Installer Playwright
+        run: npm install --prefix "$RUNNER_TEMP/du-propre-au-sale-ci" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - name: Installer Chromium et Poppler
+        run: |
+          "$RUNNER_TEMP/du-propre-au-sale-ci/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Exécuter les contrôles navigateur et PDF
+        env:
+          NODE_PATH: ${{ runner.temp }}/du-propre-au-sale-ci/node_modules
+        run: node --test tests/attestation-print.chromium.cjs
